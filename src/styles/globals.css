@@ -1,0 +1,269 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --notion-bg: #ffffff;
+    --notion-sidebar-bg: #f7f7f5;
+    --notion-surface: #ffffff;
+    --notion-surface-subtle: #f7f7f5;
+    --notion-surface-elevated: #ffffff;
+    --notion-hover: rgba(55, 53, 47, 0.06);
+    --notion-active: rgba(55, 53, 47, 0.09);
+    --notion-text: #37352f;
+    --notion-text-secondary: #5f5e5b;
+    --notion-text-muted: #9b9a97;
+    --notion-border: rgba(55, 53, 47, 0.09);
+    --notion-border-strong: rgba(55, 53, 47, 0.16);
+    --notion-accent: #2383e2;
+    --notion-accent-soft: rgba(35, 131, 226, 0.12);
+    --notion-danger: #eb5757;
+    --notion-shadow: 0 4px 20px rgba(15, 15, 15, 0.08), 0 0 0 1px rgba(15, 15, 15, 0.05);
+    color-scheme: light;
+  }
+
+  .dark {
+    --notion-bg: #191919;
+    --notion-sidebar-bg: #202020;
+    --notion-surface: #252525;
+    --notion-surface-subtle: #202020;
+    --notion-surface-elevated: #2b2b2b;
+    --notion-hover: rgba(255, 255, 255, 0.06);
+    --notion-active: rgba(255, 255, 255, 0.1);
+    --notion-text: rgba(255, 255, 255, 0.86);
+    --notion-text-secondary: rgba(255, 255, 255, 0.65);
+    --notion-text-muted: rgba(255, 255, 255, 0.42);
+    --notion-border: rgba(255, 255, 255, 0.09);
+    --notion-border-strong: rgba(255, 255, 255, 0.16);
+    --notion-accent: #529cca;
+    --notion-accent-soft: rgba(82, 156, 202, 0.16);
+    --notion-danger: #eb5757;
+    --notion-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--notion-bg);
+    color: var(--notion-text);
+    font-family: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+}
+
+.app-drag {
+  -webkit-app-region: drag;
+}
+
+.app-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Font style modes for Notion pages */
+.page-font-sans {
+  font-family: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.page-font-serif {
+  font-family: "Lyon-Text", Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+.page-font-mono {
+  font-family: "iawriter-mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Custom subtle Notion-like scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 128, 0.42);
+}
+
+/* BlockNote Notion styling refinements */
+.notebook-editor-wrap .bn-container {
+  background: transparent !important;
+  font-family: inherit !important;
+}
+
+.notebook-editor-wrap .bn-editor {
+  background: transparent !important;
+  padding-inline: 0 !important;
+  font-family: inherit !important;
+  color: var(--notion-text);
+  font-size: var(--notebook-font-size, 16px) !important;
+}
+
+.notebook-editor-wrap .bn-block-content {
+  font-size: 1em;
+}
+
+.is-small-text .notebook-editor-wrap .bn-editor {
+  font-size: calc(var(--notebook-font-size, 16px) * 0.875) !important;
+}
+
+.notebook-editor-wrap .bn-block-content[data-content-type="heading"][data-level="1"] {
+  font-size: 1.875em;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 1.25rem;
+}
+
+.notebook-editor-wrap .bn-block-content[data-content-type="heading"][data-level="2"] {
+  font-size: 1.45em;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: 0.9rem;
+}
+
+.notebook-editor-wrap .bn-block-content[data-content-type="heading"][data-level="3"] {
+  font-size: 1.2em;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-top: 0.65rem;
+}
+
+.notebook-editor-wrap .bn-side-menu {
+  opacity: 0.85;
+}
+
+.notebook-editor-wrap .bn-editor [data-content-type="quote"] blockquote {
+  border-left: 3px solid var(--notion-text);
+  padding-left: 0.9rem;
+  margin: 0.2rem 0;
+}
+
+.notebook-editor-wrap .bn-editor [data-content-type="codeBlock"] {
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Callout & SubPage block styling */
+.notion-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  width: 100%;
+  transition: background-color 120ms ease;
+}
+
+.notion-subpage-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 120ms ease;
+}
+
+.notion-subpage-card:hover {
+  background-color: var(--notion-hover);
+}
+
+.notion-mention {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-weight: 500;
+  background-color: var(--notion-hover);
+  color: var(--notion-text);
+  cursor: pointer;
+  vertical-align: baseline;
+  transition: background-color 120ms ease;
+  text-decoration: underline;
+  text-decoration-color: var(--notion-border-strong);
+  text-underline-offset: 3px;
+}
+
+.notion-mention:hover {
+  background-color: var(--notion-active);
+}
+
+/* High-contrast BlockNote highlight overrides */
+.notebook-editor-wrap .bn-root {
+  --bn-colors-highlights-gray-background: #cbd5e1;
+  --bn-colors-highlights-gray-text: #0f172a;
+  --bn-colors-highlights-brown-background: #d6b8a2;
+  --bn-colors-highlights-brown-text: #3b1d0a;
+  --bn-colors-highlights-red-background: #fca5a5;
+  --bn-colors-highlights-red-text: #7f1d1d;
+  --bn-colors-highlights-orange-background: #fdba74;
+  --bn-colors-highlights-orange-text: #7c2d12;
+  --bn-colors-highlights-yellow-background: #ffe600;
+  --bn-colors-highlights-yellow-text: #713f12;
+  --bn-colors-highlights-green-background: #4ade80;
+  --bn-colors-highlights-green-text: #052e16;
+  --bn-colors-highlights-blue-background: #38bdf8;
+  --bn-colors-highlights-blue-text: #0c4a6e;
+  --bn-colors-highlights-purple-background: #d8b4fe;
+  --bn-colors-highlights-purple-text: #3b0764;
+  --bn-colors-highlights-pink-background: #f472b6;
+  --bn-colors-highlights-pink-text: #500724;
+}
+
+.notebook-editor-wrap .bn-root[data-color-scheme="dark"] {
+  --bn-colors-highlights-gray-background: #475569;
+  --bn-colors-highlights-gray-text: #f8fafc;
+  --bn-colors-highlights-brown-background: #78350f;
+  --bn-colors-highlights-brown-text: #fef3c7;
+  --bn-colors-highlights-red-background: #b91c1c;
+  --bn-colors-highlights-red-text: #fee2e2;
+  --bn-colors-highlights-orange-background: #c2410c;
+  --bn-colors-highlights-orange-text: #ffedd5;
+  --bn-colors-highlights-yellow-background: #ca8a04;
+  --bn-colors-highlights-yellow-text: #fef9c3;
+  --bn-colors-highlights-green-background: #15803d;
+  --bn-colors-highlights-green-text: #dcfce7;
+  --bn-colors-highlights-blue-background: #0369a1;
+  --bn-colors-highlights-blue-text: #e0f2fe;
+  --bn-colors-highlights-purple-background: #7e22ce;
+  --bn-colors-highlights-purple-text: #f3e8ff;
+  --bn-colors-highlights-pink-background: #be185d;
+  --bn-colors-highlights-pink-text: #fce7f3;
+}
+
+/* Ensure crisp dark ink in light mode and crisp white ink in dark mode on highlighted text */
+.notebook-editor-wrap [data-style-type="backgroundColor"]:not([data-value="default"]) {
+  color: #111827;
+  border-radius: 3px;
+  padding-inline: 2px;
+}
+
+.dark .notebook-editor-wrap [data-style-type="backgroundColor"]:not([data-value="default"]) {
+  color: #ffffff;
+}
+
+/* Highlighted text rounding & polish */
+.notebook-editor-wrap [data-background-color]:not([data-background-color="default"]),
+.notebook-editor-wrap [data-style-type="backgroundColor"]:not([data-value="default"]) {
+  border-radius: 3px;
+  padding-inline: 2px;
+}
+
+/* Ensure PDF text layer stays crisp and selectable */
+.react-pdf__Page__textContent,
+.react-pdf__Page__textContent span {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+}
+

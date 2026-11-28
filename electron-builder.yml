@@ -1,0 +1,43 @@
+appId: com.notebook.desktop
+productName: Notebook
+compression: maximum
+electronLanguages:
+  - en-US
+directories:
+  output: dist
+  buildResources: build
+files:
+  - out/**/*
+  - package.json
+  - "!node_modules/better-sqlite3/prebuilds/darwin-*"
+  - "!node_modules/better-sqlite3/prebuilds/linux*"
+  - "!node_modules/better-sqlite3/prebuilds/win32-arm64.node"
+  - "!node_modules/better-sqlite3/deps/**"
+  - "!node_modules/better-sqlite3/src/**"
+  - "!node_modules/better-sqlite3/build/**"
+  - "!node_modules/better-sqlite3/binding.gyp"
+  - "!node_modules/node-addon-api/**"
+asarUnpack:
+  - "node_modules/better-sqlite3/prebuilds/win32-x64.node"
+npmRebuild: false
+win:
+  target:
+    - target: portable
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: Notebook.exe
+portable:
+  artifactName: Notebook.exe
+publish:
+  provider: github
+  owner: marcomagdy908
+  repo: notebook
+nsisWeb:
+  artifactName: Notebook-Web-Setup.exe
+  oneClick: true
+  perMachine: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Notebook
+
